@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Информатика, 7 класс — Единицы измерения информации и скорости передачи данных (11.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --secondary: #0f766e;
+      --secondary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #ede9fe;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(20px, 3.9vw, 27px);
+      line-height: 1.28;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #1d4ed8, #0f766e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 52px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary);
+    }
+
+    .tab-btn.done {
+      border-color: #93c5fd;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    .formula-box {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      color: #1e3a8a;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    td.center, th.center {
+      text-align: center;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* SVG & Simulators */
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .sim-box {
+      background: #f8fafc;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .sim-box.teal {
+      border-color: #5eead4;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .metric-tile {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .metric-tile .m-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .metric-tile .m-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .preset-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .seq-pool, .seq-result {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .seq-btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seq-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .seq-selected-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .calc-field select, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .task-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Информатика</span>
+        <span class="badge">7 класс</span>
+        <span class="badge">Дата создания: 11.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Единицы измерения информации и скорости передачи данных</h1>
+      <p class="lesson-subtitle">Интерактивный модуль: освойте «лестницу» единиц от бита до терабайта, формулу передачи данных I = v · t, поработайте с двумя живыми калькуляторами и решите задачи формата ОГЭ.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Единицы измерения информации и скорости передачи</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Теория и карта</span>
+        <small>Бит, байт, скорость (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Симуляторы</span>
+        <small>Конвертер и канал (12 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Практикум</span>
+        <small>3 тренажёра (13 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Самоконтроль</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Как измеряют объём информации и скорость её передачи?</h2>
+        <p>В памяти компьютера любая информация (текст, картинка, звук, видео) хранится в виде двоичного кода — цепочки нулей и единиц. Наименьшая единица измерения информации — <strong>1 бит</strong> (один двоичный знак: <code>0</code> или <code>1</code>).</p>
+        <p>Для удобства работы с большими файлами используют более крупные единицы (<strong>байты, килобайты, мегабайты, гигабайты, терабайты</strong>), а для оценки быстроты интернета и сетей — <strong>скорость передачи данных</strong> (количество бит или байт, передаваемых за 1 секунду).</p>
+
+        <!-- SVG Mind Map -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Ментальная карта единиц измерения информации и скорости передачи">
+            <rect x="180" y="10" width="400" height="48" rx="12" fill="#1e3a8a"/>
+            <text x="380" y="32" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">ИЗМЕРЕНИЕ ИНФОРМАЦИИ И СКОРОСТИ</text>
+            <text x="380" y="49" text-anchor="middle" fill="#dbeafe" font-size="12">объём файлов (I) и пропускная способность канала (v)</text>
+
+            <line x1="270" y1="58" x2="105" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="345" y1="58" x2="290" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="415" y1="58" x2="475" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="490" y1="58" x2="655" y2="96" stroke="#64748b" stroke-width="2.2"/>
+
+            <rect x="20" y="96" width="170" height="44" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="105" y="123" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Бит и Байт</text>
+
+            <rect x="205" y="96" width="170" height="44" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="290" y="123" text-anchor="middle" fill="#115e59" font-size="14" font-weight="bold">Крупные единицы</text>
+
+            <rect x="390" y="96" width="170" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="475" y="123" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Скорость (v)</text>
+
+            <rect x="575" y="96" width="165" height="44" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+            <text x="657" y="123" text-anchor="middle" fill="#4c1d95" font-size="14" font-weight="bold">Формула I = v &middot; t</text>
+
+            <text x="105" y="164" text-anchor="middle" fill="#334155" font-size="12">• 1 бит = 0 или 1</text>
+            <text x="105" y="182" text-anchor="middle" fill="#334155" font-size="12">• 1 байт = 8 бит</text>
+            <text x="105" y="200" text-anchor="middle" fill="#334155" font-size="12">(8 = 2&sup3;)</text>
+
+            <text x="290" y="164" text-anchor="middle" fill="#334155" font-size="12">• 1 Кбайт = 1024 байт</text>
+            <text x="290" y="182" text-anchor="middle" fill="#334155" font-size="12">• 1 Мбайт = 1024 Кбайт</text>
+            <text x="290" y="200" text-anchor="middle" fill="#334155" font-size="12">• 1 Гбайт = 1024 Мбайт</text>
+
+            <text x="475" y="164" text-anchor="middle" fill="#334155" font-size="12">• бит/с, Кбит/с, Мбит/с</text>
+            <text x="475" y="182" text-anchor="middle" fill="#334155" font-size="12">• байт/с, Кбайт/с</text>
+            <text x="475" y="200" text-anchor="middle" fill="#b45309" font-size="12" font-weight="bold">Не путай бит и байт!</text>
+
+            <text x="657" y="164" text-anchor="middle" fill="#334155" font-size="12">• I = v &middot; t (объём)</text>
+            <text x="657" y="182" text-anchor="middle" fill="#334155" font-size="12">• t = I / v (время)</text>
+            <text x="657" y="200" text-anchor="middle" fill="#334155" font-size="12">• v = I / t (скорость)</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная ментальная карта:</strong> нажимайте на узлы ниже, чтобы подробно разобрать перевод единиц и главную ловушку задач на передачу файлов.
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Бит и Байт (основа)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Почему именно 1024?</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Правило перевода единиц</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Скорость передачи данных</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>5. Главная ловушка: Мбит/с и Мбайт/с</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>6. Алгоритм решения задач I = v &middot; t</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Таблица соотношений единиц измерения информации (степени двойки)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Единица</th>
+                <th>Обозначение</th>
+                <th>Через предыдущую единицу</th>
+                <th>В степенях двойки</th>
+                <th>Реальный пример объекта</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Бит</strong></td>
+                <td>бит (b)</td>
+                <td>Наименьшая единица</td>
+                <td><code>2<sup>0</sup> бит</code></td>
+                <td>Один ответ «да/нет» или 1 двоичный разряд</td>
+              </tr>
+              <tr>
+                <td><strong>Байт</strong></td>
+                <td>Б (B)</td>
+                <td><code>8 бит</code></td>
+                <td><code>2<sup>3</sup> бит</code></td>
+                <td>1 символ текста в стандартной кодировке</td>
+              </tr>
+              <tr>
+                <td><strong>Килобайт</strong></td>
+                <td>Кбайт (КБ)</td>
+                <td><code>1024 байт</code></td>
+                <td><code>2<sup>10</sup> байт = 2<sup>13</sup> бит</code></td>
+                <td>Половина страницы школьного сочинения</td>
+              </tr>
+              <tr>
+                <td><strong>Мегабайт</strong></td>
+                <td>Мбайт (МБ)</td>
+                <td><code>1024 Кбайт</code></td>
+                <td><code>2<sup>20</sup> байт = 2<sup>23</sup> бит</code></td>
+                <td>Фотография со смартфона или 1 песня MP3</td>
+              </tr>
+              <tr>
+                <td><strong>Гигабайт</strong></td>
+                <td>Гбайт (ГБ)</td>
+                <td><code>1024 Мбайт</code></td>
+                <td><code>2<sup>30</sup> байт</code></td>
+                <td>Художественный фильм в качестве HD</td>
+              </tr>
+              <tr>
+                <td><strong>Терабайт</strong></td>
+                <td>Тбайт (ТБ)</td>
+                <td><code>1024 Гбайт</code></td>
+                <td><code>2<sup>40</sup> байт</code></td>
+                <td>Большой жёсткий диск или SSD-накопитель</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Лестница перевода и 2 симулятора &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Наглядная «Лестница перевода единиц информации»</h2>
+        <p>Запомните простое правило: переходим к <strong>более мелким</strong> единицам — <strong>умножаем</strong> (число становится больше); переходим к <strong>более крупным</strong> единицам — <strong>делим</strong> (число становится меньше)!</p>
+
+        <div class="svg-stage">
+          <svg viewBox="0 0 740 165" width="740" height="165" role="img" aria-label="Лестница перевода единиц информации от бита до гигабайта">
+            <defs>
+              <marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#15803d"/></marker>
+              <marker id="arrL" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#1d4ed8"/></marker>
+            </defs>
+
+            <!-- Boxes -->
+            <rect x="16" y="56" width="104" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="68" y="86" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="bold">бит</text>
+
+            <rect x="168" y="56" width="104" height="50" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="220" y="86" text-anchor="middle" fill="#115e59" font-size="15" font-weight="bold">байт</text>
+
+            <rect x="320" y="56" width="104" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="372" y="86" text-anchor="middle" fill="#92400e" font-size="15" font-weight="bold">Кбайт</text>
+
+            <rect x="472" y="56" width="104" height="50" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+            <text x="524" y="86" text-anchor="middle" fill="#4c1d95" font-size="15" font-weight="bold">Мбайт</text>
+
+            <rect x="624" y="56" width="100" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="674" y="86" text-anchor="middle" fill="#14532d" font-size="15" font-weight="bold">Гбайт</text>
+
+            <!-- Top arrows: Divide (to larger) -->
+            <path d="M 92 54 Q 144 18 196 54" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrL)"/>
+            <text x="144" y="28" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">&divide; 8</text>
+
+            <path d="M 244 54 Q 296 18 348 54" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrL)"/>
+            <text x="296" y="28" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">&divide; 1024</text>
+
+            <path d="M 396 54 Q 448 18 500 54" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrL)"/>
+            <text x="448" y="28" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">&divide; 1024</text>
+
+            <path d="M 548 54 Q 600 18 652 54" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrL)"/>
+            <text x="600" y="28" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">&divide; 1024</text>
+
+            <!-- Bottom arrows: Multiply (to smaller) -->
+            <path d="M 196 108 Q 144 144 92 108" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrR)"/>
+            <text x="144" y="148" text-anchor="middle" fill="#15803d" font-size="12" font-weight="bold">&times; 8</text>
+
+            <path d="M 348 108 Q 296 144 244 108" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrR)"/>
+            <text x="296" y="148" text-anchor="middle" fill="#15803d" font-size="12" font-weight="bold">&times; 1024</text>
+
+            <path d="M 500 108 Q 448 144 396 108" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrR)"/>
+            <text x="448" y="148" text-anchor="middle" fill="#15803d" font-size="12" font-weight="bold">&times; 1024</text>
+
+            <path d="M 652 108 Q 600 144 548 108" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#arrR)"/>
+            <text x="600" y="148" text-anchor="middle" fill="#15803d" font-size="12" font-weight="bold">&times; 1024</text>
+          </svg>
+        </div>
+
+        <!-- Simulator 1: Unit Converter -->
+        <div class="sim-box">
+          <h3 style="margin-top: 0; color: #1e3a8a;">Симулятор 1. Конвертер единиц измерения информации</h3>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="convVal">Введите число:</label>
+              <input type="number" id="convVal" class="text-input" value="4" min="0" step="any" oninput="runConverter()">
+              <div class="preset-row">
+                <button class="preset-btn" onclick="setConv(64, 'bit')">64 бит</button>
+                <button class="preset-btn" onclick="setConv(2048, 'byte')">2048 байт</button>
+                <button class="preset-btn" onclick="setConv(4, 'kb')">4 Кбайт</button>
+                <button class="preset-btn" onclick="setConv(2, 'mb')">2 Мбайт</button>
+              </div>
+            </div>
+            <div class="calc-field">
+              <label for="convUnit">Исходная единица:</label>
+              <select id="convUnit" onchange="runConverter()">
+                <option value="bit">бит</option>
+                <option value="byte">байт</option>
+                <option value="kb" selected>Кбайт</option>
+                <option value="mb">Мбайт</option>
+                <option value="gb">Гбайт</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="metrics-row" id="convResults"></div>
+          <div class="callout-info" id="convSteps" style="margin-bottom: 0;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Симулятор передачи данных по каналу связи (I = v &middot; t)</h2>
+        <p>Выберите размер передаваемого файла и скорость интернет-соединения — симулятор переведёт величины в единую систему (биты и бит/с) и вычислит точное время скачивания <code>t = I / v</code>:</p>
+
+        <div class="sim-box teal">
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="netFileKB">Размер файла I: <strong id="netFileLbl">256 Кбайт</strong></label>
+              <select id="netFileKB" onchange="runNetSim()">
+                <option value="64">64 Кбайт (текстовый документ)</option>
+                <option value="256" selected>256 Кбайт (школьная презентация)</option>
+                <option value="512">512 Кбайт (архив с фото)</option>
+                <option value="1024">1024 Кбайт = 1 Мбайт (аудиофайл)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="netSpeedBps">Скорость канала связи v:</label>
+              <select id="netSpeedBps" onchange="runNetSim()">
+                <option value="16384">16 384 бит/с (старый модем)</option>
+                <option value="65536">65 536 бит/с (медленный канал)</option>
+                <option value="262144" selected>262 144 бит/с (256 Кбит/с)</option>
+                <option value="1048576">1 048 576 бит/с (1 Мбит/с)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="metrics-row" id="netMetrics"></div>
+          <div class="svg-stage" id="netSvgBox" style="margin-bottom: 10px;"></div>
+          <div class="callout" id="netFormulaBox" style="margin-bottom: 0;"></div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к теории</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Перейти к этапу 3: Практикум (3 тренажёра) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1: Unit Conversions -->
+      <div class="card">
+        <h2>Тренажёр 1. Перевод единиц измерения информации</h2>
+        <p>Выполните перевод трёх величин, используя соотношения <code>1 байт = 8 бит</code> и <code>1 Кбайт = 1024 байт</code>:</p>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="p1a">1) Переведите <strong>3 Кбайт</strong> в <strong>байты</strong>:</label>
+            <input type="text" id="p1a" class="text-input" placeholder="Введите число">
+          </div>
+          <div class="calc-field">
+            <label for="p1b">2) Переведите <strong>640 бит</strong> в <strong>байты</strong>:</label>
+            <input type="text" id="p1b" class="text-input" placeholder="Введите число">
+          </div>
+          <div class="calc-field">
+            <label for="p1c">3) Переведите <strong>2 Мбайт</strong> в <strong>Кбайты</strong>:</label>
+            <input type="text" id="p1c" class="text-input" placeholder="Введите число">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkPractice1()">Проверить перевод</button>
+        <div class="feedback-box" id="p1Feedback"></div>
+      </div>
+
+      <!-- Practice 2: Ordering Information Volumes -->
+      <div class="card">
+        <h2>Тренажёр 2. Расставьте объёмы информации в порядке возрастания</h2>
+        <p>Нажимайте на карточки от <strong>самого маленького</strong> объёма к <strong>самому большому</strong> (подсказка: сравнивайте <code>10 бит</code> и <code>2 байта</code>, а также <code>1000 байт</code> и <code>1 Кбайт</code>!):</p>
+        <div class="seq-pool" id="seqPool"></div>
+        <h3>Ваш порядок (от меньшего к большему):</h3>
+        <div class="seq-result" id="seqResult">
+          <p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одной величины. Нажмите на наименьшую выше.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+          <button class="btn btn-primary" onclick="checkSeqTask()">Проверить порядок</button>
+          <button class="btn btn-secondary" onclick="resetSeqTask()">Сбросить</button>
+        </div>
+        <div class="feedback-box" id="seqFeedback"></div>
+      </div>
+
+      <!-- Practice 3: Data Transfer Problems (OGE format) -->
+      <div class="card">
+        <h2>Тренажёр 3. Задачи на скорость передачи данных (формат ОГЭ)</h2>
+        <p>Примените формулу <code>I = v &middot; t</code> (не забывайте переводить байты и Кбайты в биты, умножая на <code>8</code> и <code>1024</code>!):</p>
+
+        <div class="task-card">
+          <p><strong>Задача 1.</strong> Скорость передачи данных через соединение равна <code>256 000 бит/с</code>. Передача файла заняла <code>16 секунд</code>. Определите размер файла в <strong>Кбайтах</strong>.</p>
+          <div class="calc-field" style="max-width: 280px;">
+            <label for="p3a">Ответ (Кбайт):</label>
+            <input type="text" id="p3a" class="text-input" placeholder="Введите число">
+          </div>
+        </div>
+
+        <div class="task-card">
+          <p><strong>Задача 2.</strong> Файл размером <code>128 Кбайт</code> передаётся по каналу со скоростью <code>16 384 бит/с</code>. Сколько <strong>секунд</strong> займёт передача этого файла?</p>
+          <div class="calc-field" style="max-width: 280px;">
+            <label for="p3b">Ответ (секунд):</label>
+            <input type="text" id="p3b" class="text-input" placeholder="Введите число">
+          </div>
+        </div>
+
+        <div class="task-card">
+          <p><strong>Задача 3.</strong> За <code>8 секунд</code> по каналу связи был передан файл размером <code>10 Кбайт</code>. Определите скорость передачи данных в <strong>бит/с</strong>.</p>
+          <div class="calc-field" style="max-width: 280px;">
+            <label for="p3c">Ответ (бит/с):</label>
+            <input type="text" id="p3c" class="text-input" placeholder="Введите число">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkPractice3()">Проверить задачи на передачу</button>
+        <div class="feedback-box" id="p3Feedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к симуляторам</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к этапу 4: Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговый самоконтроль по теме урока</h2>
+        <p>Ответьте на 7 вопросов, чтобы проверить знания о единицах измерения информации и скорости передачи данных и получить оценку.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Фёдоров Кирилл">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="7 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Завершить тест и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Результат прохождения урока</h2>
+          <p><strong>Предмет:</strong> Информатика &bull; <span id="resClass">7 класс</span></p>
+          <p><strong>Тема урока:</strong> Единицы измерения информации и скорости передачи данных</p>
+          <p><strong>Дата создания урока:</strong> 11.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0;">
+          <p><strong>Выполнение практикума:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 7 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Совет: сделайте скриншот этого окна и отправьте преподавателю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к практикуму</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Navigation
+    const stageTitles = {
+      1: "Этап 1 из 4: Единицы измерения информации и скорости передачи",
+      2: "Этап 2 из 4: Лестница перевода и два интерактивных симулятора",
+      3: "Этап 3 из 4: Интерактивный практикум (3 тренажёра)",
+      4: "Этап 4 из 4: Итоговый самоконтроль и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        var s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Data
+    const mindNodesData = [
+      {
+        title: "1. Бит и Байт — фундамент измерений",
+        body: "<p><strong>1 бит</strong> — минимальная единица информации, хранящая значение <code>0</code> или <code>1</code>. Восемь подряд идущих битов объединяют в <strong>1 байт</strong> (<code>1 байт = 8 бит = 2<sup>3</sup> бит</code>).</p><p>В одном байте можно закодировать <code>2<sup>8</sup> = 256</code> различных символов (всю русскую и латинскую клавиатуру).</p>"
+      },
+      {
+        title: "2. Почему 1 Кбайт равен 1024 байтам, а не 1000?",
+        body: "<p>В физике приставка «кило» означает <code>1000 = 10<sup>3</sup></code>. Но компьютер работает в <strong>двоичной системе счисления</strong>, поэтому все объёмы памяти кратны степеням числа 2. Ближайшая к тысяче степень двойки — <code>2<sup>10</sup> = 1024</code>!</p><ul><li><code>1 Кбайт = 1024 байт</code>; <code>1 Мбайт = 1024 Кбайт</code>; <code>1 Гбайт = 1024 Мбайт</code>.</li></ul>"
+      },
+      {
+        title: "3. Правило перевода из одной единицы в другую",
+        body: "<ul><li><strong>Из крупной единицы в мелкую &rarr; УМНОЖАЕМ</strong> (например, <code>5 байт = 5 &times; 8 = 40 бит</code>).</li><li><strong>Из мелкой единицы в крупную &rarr; ДЕЛИМ</strong> (например, <code>2048 байт = 2048 / 1024 = 2 Кбайт</code>).</li><li>Чтобы перевести <strong>Кбайты сразу в биты</strong>, умножаем на <code>1024 &times; 8 = 8192 = 2<sup>13</sup></code>.</li></ul>"
+      },
+      {
+        title: "4. Скорость передачи данных (пропускная способность)",
+        body: "<p><strong>Скорость передачи данных (v)</strong> — это количество информации, передаваемое по каналу связи за единицу времени (обычно за 1 секунду).</p><ul><li>Основная единица измерения: <strong>бит/с</strong> (битов в секунду), а также <strong>Кбит/с</strong>, <strong>Мбит/с</strong>, <strong>Гбит/с</strong> и <strong>байт/с</strong>, <strong>Кбайт/с</strong>, <strong>Мбайт/с</strong>.</li></ul>"
+      },
+      {
+        title: "5. Главная ловушка: Мбит/с (Mbps) и Мбайт/с (MB/s)",
+        body: "<p>Интернет-провайдеры указывают скорость тарифа в <strong>мегабитах в секунду (Мбит/с)</strong>, а браузеры и программы загрузки часто показывают скорость скачивания файла в <strong>мегабайтах в секунду (Мбайт/с)</strong>.</p><p>Так как в 1 байте 8 бит, скорость в Мбайт/с ровно в <strong>8 раз меньше</strong>, чем в Мбит/с! Например, тариф <code>80 Мбит/с</code> скачивает файлы со скоростью до <code>10 Мбайт/с</code>.</p>"
+      },
+      {
+        title: "6. Алгоритм решения задач по формуле I = v · t",
+        body: "<div class='formula-box'>I = v &middot; t &nbsp;&nbsp;|&nbsp;&nbsp; t = I / v &nbsp;&nbsp;|&nbsp;&nbsp; v = I / t</div><ol><li>Приведите объём <code>I</code> и скорость <code>v</code> к <strong>одинаковым единицам</strong> (чаще всего — к битам и бит/с!).</li><li>Подставьте значения в формулу (удобно сокращать дроби через степени двойки).</li><li>Переведите ответ в единицы, которые требуются в вопросе задачи (например, в Кбайты).</li></ol>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) btnEl.classList.add('selected');
+      var item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2 — Simulator 1: Unit Converter
+    function setConv(val, unit) {
+      document.getElementById('convVal').value = val;
+      document.getElementById('convUnit').value = unit;
+      runConverter();
+    }
+
+    function fmtNum(x) {
+      if (x === 0) return "0";
+      if (Math.abs(x) >= 1e9) return x.toExponential(2).replace('.', ',');
+      if (Number.isInteger(x)) return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      if (Math.abs(x) < 0.001) return x.toExponential(2).replace('.', ',');
+      return Number(x.toFixed(4)).toString().replace('.', ',');
+    }
+
+    function runConverter() {
+      var val = Number(document.getElementById('convVal').value);
+      var unit = document.getElementById('convUnit').value;
+      var resEl = document.getElementById('convResults');
+      var stepEl = document.getElementById('convSteps');
+
+      if (isNaN(val) || val < 0) {
+        resEl.innerHTML = '';
+        stepEl.innerHTML = 'Введите неотрицательное число.';
+        return;
+      }
+
+      var mults = { bit: 1, byte: 8, kb: 8192, mb: 8388608, gb: 8589934592 };
+      var bits = val * mults[unit];
+      var bytes = bits / 8;
+      var kb = bytes / 1024;
+      var mb = kb / 1024;
+      var gb = mb / 1024;
+
+      resEl.innerHTML =
+        '<div class="metric-tile"><div class="m-lbl">В битах</div><div class="m-val">' + fmtNum(bits) + '</div></div>' +
+        '<div class="metric-tile"><div class="m-lbl">В байтах</div><div class="m-val">' + fmtNum(bytes) + '</div></div>' +
+        '<div class="metric-tile"><div class="m-lbl">В Кбайтах</div><div class="m-val">' + fmtNum(kb) + '</div></div>' +
+        '<div class="metric-tile"><div class="m-lbl">В Мбайтах</div><div class="m-val">' + fmtNum(mb) + '</div></div>' +
+        '<div class="metric-tile"><div class="m-lbl">В Гбайтах</div><div class="m-val">' + fmtNum(gb) + '</div></div>';
+
+      var hint = '';
+      if (unit === 'bit') hint = fmtNum(val) + ' бит &divide; 8 = <strong>' + fmtNum(bytes) + ' байт</strong>.';
+      else if (unit === 'byte') hint = fmtNum(val) + ' байт &times; 8 = <strong>' + fmtNum(bits) + ' бит</strong>; &nbsp; ' + fmtNum(val) + ' байт &divide; 1024 = <strong>' + fmtNum(kb) + ' Кбайт</strong>.';
+      else if (unit === 'kb') hint = fmtNum(val) + ' Кбайт &times; 1024 = <strong>' + fmtNum(bytes) + ' байт</strong>; &nbsp; &times; 8 = <strong>' + fmtNum(bits) + ' бит</strong>.';
+      else if (unit === 'mb') hint = fmtNum(val) + ' Мбайт &times; 1024 = <strong>' + fmtNum(kb) + ' Кбайт</strong>; &nbsp; &times; 1024 = <strong>' + fmtNum(bytes) + ' байт</strong>.';
+      else hint = fmtNum(val) + ' Гбайт &times; 1024 = <strong>' + fmtNum(mb) + ' Мбайт</strong>.';
+
+      stepEl.innerHTML = '<strong>Пошаговый перевод:</strong> ' + hint;
+    }
+
+    // Stage 2 — Simulator 2: Network Transfer Simulator
+    function runNetSim() {
+      var fileKB = Number(document.getElementById('netFileKB').value);
+      var speedBps = Number(document.getElementById('netSpeedBps').value);
+
+      document.getElementById('netFileLbl').textContent = fileKB === 1024 ? '1024 Кбайт (1 Мбайт)' : (fileKB + ' Кбайт');
+
+      var fileBits = fileKB * 1024 * 8;
+      var speedKBps = speedBps / (8 * 1024);
+      var timeSec = fileBits / speedBps;
+
+      document.getElementById('netMetrics').innerHTML =
+        '<div class="metric-tile"><div class="m-lbl">Объём I (в битах)</div><div class="m-val">' + fmtNum(fileBits) + ' бит</div></div>' +
+        '<div class="metric-tile"><div class="m-lbl">Скорость v (в Кбайт/с)</div><div class="m-val">' + fmtNum(speedKBps) + ' Кбайт/с</div></div>' +
+        '<div class="metric-tile"><div class="m-lbl">Время передачи t</div><div class="m-val" style="color:#15803d;">' + fmtNum(timeSec) + ' сек</div></div>';
+
+      // Draw SVG transfer channel
+      var barW = Math.max(24, Math.min(340, Math.round((speedKBps / 128) * 340)));
+      document.getElementById('netSvgBox').innerHTML =
+        '<svg viewBox="0 0 680 120" width="680" height="120" role="img" aria-label="Схема передачи файла по каналу связи">' +
+          '<rect x="16" y="24" width="120" height="72" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>' +
+          '<text x="76" y="56" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Сервер</text>' +
+          '<text x="76" y="76" text-anchor="middle" fill="#334155" font-size="12">Файл: ' + fileKB + ' Кбайт</text>' +
+
+          '<rect x="166" y="42" width="348" height="36" rx="18" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>' +
+          '<rect x="170" y="46" width="' + barW + '" height="28" rx="14" fill="#0f766e"/>' +
+          '<text x="340" y="34" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="bold">Канал: ' + fmtNum(speedBps) + ' бит/с (' + fmtNum(speedKBps) + ' Кбайт/с)</text>' +
+          '<text x="340" y="98" text-anchor="middle" fill="#15803d" font-size="13" font-weight="bold">Время доставки: t = ' + fmtNum(timeSec) + ' с</text>' +
+
+          '<rect x="544" y="24" width="120" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
+          '<text x="604" y="56" text-anchor="middle" fill="#14532d" font-size="13" font-weight="bold">Компьютер</text>' +
+          '<text x="604" y="76" text-anchor="middle" fill="#15803d" font-size="12">Загружено!</text>' +
+        '</svg>';
+
+      document.getElementById('netFormulaBox').innerHTML =
+        '<strong>Расчёт по шагам:</strong><br>' +
+        '1) Переводим объём в биты: <code>I = ' + fileKB + ' &times; 1024 &times; 8 = ' + fmtNum(fileBits) + ' бит</code>.<br>' +
+        '2) Находим время: <code>t = I / v = ' + fmtNum(fileBits) + ' / ' + fmtNum(speedBps) + ' = <strong>' + fmtNum(timeSec) + ' с</strong></code>.';
+    }
+
+    // Stage 3 — Practice 1: Conversions
+    let practiceSolved = [false, false, false];
+
+    function checkPractice1() {
+      var a = document.getElementById('p1a').value.trim().replace(/\s+/g, '');
+      var b = document.getElementById('p1b').value.trim().replace(/\s+/g, '');
+      var c = document.getElementById('p1c').value.trim().replace(/\s+/g, '');
+      var fb = document.getElementById('p1Feedback');
+
+      if (!a || !b || !c) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Заполните все три поля перед проверкой.";
+        return;
+      }
+
+      var ok1 = (a === "3072");
+      var ok2 = (b === "80");
+      var ok3 = (c === "2048");
+
+      if (ok1 && ok2 && ok3) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! 3 Кбайт = 3 × 1024 = 3072 байт; 640 бит = 640 / 8 = 80 байт; 2 Мбайт = 2 × 1024 = 2048 Кбайт.";
+        practiceSolved[0] = true;
+      } else {
+        var hints = [];
+        if (!ok1) hints.push("1) 3 × 1024 = 3072 байт");
+        if (!ok2) hints.push("2) 640 / 8 = 80 байт");
+        if (!ok3) hints.push("3) 2 × 1024 = 2048 Кбайт");
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть неточности. Разбор: " + hints.join("; ") + ".";
+      }
+    }
+
+    // Stage 3 — Practice 2: Ordering Information Volumes
+    const seqStepsCorrect = [
+      "10 бит",
+      "2 байта (= 16 бит)",
+      "1000 байт",
+      "1 Кбайт (= 1024 байт)",
+      "1 Мбайт (= 1024 Кбайт)"
+    ];
+    const seqLabels = [
+      "10 бит",
+      "2 байта",
+      "1000 байт",
+      "1 Кбайт",
+      "1 Мбайт"
+    ];
+    const seqShuffledIdx = [3, 0, 4, 1, 2];
+    let selectedSeqIdx = [];
+
+    function renderSeqTask() {
+      var pool = document.getElementById('seqPool');
+      pool.innerHTML = seqShuffledIdx.map(function(origIdx) {
+        var already = (selectedSeqIdx.indexOf(origIdx) !== -1);
+        return '<button class="seq-btn" ' + (already ? 'disabled' : '') + ' onclick="chooseSeq(' + origIdx + ')">' + seqLabels[origIdx] + '</button>';
+      }).join('');
+
+      var res = document.getElementById('seqResult');
+      if (selectedSeqIdx.length === 0) {
+        res.innerHTML = '<p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одной величины. Нажмите на наименьшую выше.</p>';
+      } else {
+        res.innerHTML = selectedSeqIdx.map(function(origIdx, pos) {
+          return '<div class="seq-selected-item">' + (pos + 1) + '. ' + seqLabels[origIdx] + '</div>';
+        }).join('');
+      }
+    }
+
+    function chooseSeq(origIdx) {
+      if (selectedSeqIdx.indexOf(origIdx) === -1) {
+        selectedSeqIdx.push(origIdx);
+        renderSeqTask();
+      }
+    }
+
+    function resetSeqTask() {
+      selectedSeqIdx = [];
+      document.getElementById('seqFeedback').className = "feedback-box";
+      renderSeqTask();
+    }
+
+    function checkSeqTask() {
+      var fb = document.getElementById('seqFeedback');
+      if (selectedSeqIdx.length < 5) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите все 5 объёмов информации по порядку возрастания.";
+        return;
+      }
+      var isOk = selectedSeqIdx.every(function(val, i) { return val === i; });
+      if (isOk) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Верный порядок: 10 бит < 2 байта (16 бит) < 1000 байт < 1 Кбайт (1024 байт) < 1 Мбайт.";
+        practiceSolved[1] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Порядок пока неточный. Подсказка: 2 байта = 16 бит (больше 10 бит!), а 1 Кбайт = 1024 байт (больше 1000 байт!).";
+      }
+    }
+
+    // Stage 3 — Practice 3: Data Transfer Tasks
+    function checkPractice3() {
+      var a = document.getElementById('p3a').value.trim().replace(/\s+/g, '');
+      var b = document.getElementById('p3b').value.trim().replace(/\s+/g, '');
+      var c = document.getElementById('p3c').value.trim().replace(/\s+/g, '');
+      var fb = document.getElementById('p3Feedback');
+
+      if (!a || !b || !c) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Заполните ответы для всех трёх задач.";
+        return;
+      }
+
+      var ok1 = (a === "500");
+      var ok2 = (b === "64");
+      var ok3 = (c === "10240");
+
+      if (ok1 && ok2 && ok3) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Превосходно! 1) (256 000 × 16) / (8 × 1024) = 500 Кбайт; 2) (128 × 1024 × 8) / 16 384 = 64 с; 3) (10 × 1024 × 8) / 8 = 10 240 бит/с.";
+        practiceSolved[2] = true;
+      } else {
+        var hints = [];
+        if (!ok1) hints.push("Задача 1: 256 000 × 16 бит = 512 000 байт = 512 000 / 1024 = 500 Кбайт");
+        if (!ok2) hints.push("Задача 2: (128 × 1024 × 8) / 16 384 = 1 048 576 / 16 384 = 64 с");
+        if (!ok3) hints.push("Задача 3: (10 × 1024 × 8) / 8 = 10 240 бит/с");
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть ошибки в вычислениях. Разбор: " + hints.join("; ") + ".";
+      }
+    }
+
+    // Stage 4: Quiz Data (7 questions, 7th grade)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Сколько байтов содержится в 1 килобайте (1 Кбайт)?",
+        options: [
+          "100 байт",
+          "512 байт",
+          "1000 байт",
+          "1024 байта"
+        ],
+        answer: 3,
+        explain: "В информатике 1 Кбайт = 2¹⁰ байт = 1024 байта."
+      },
+      {
+        type: "single",
+        q: "2. Сколько битов содержится в 4 байтах?",
+        options: [
+          "12 бит",
+          "16 бит",
+          "32 бита",
+          "64 бита"
+        ],
+        answer: 2,
+        explain: "В одном байте 8 бит, значит в 4 байтах: 4 × 8 = 32 бита."
+      },
+      {
+        type: "single",
+        q: "3. По какой формуле вычисляется время передачи файла t, если известны объём файла I и скорость передачи данных v (в согласованных единицах)?",
+        options: [
+          "t = I · v",
+          "t = I / v",
+          "t = v / I",
+          "t = I + v"
+        ],
+        answer: 1,
+        explain: "Из формулы I = v · t следует, что время t = I / v (объём делим на скорость)."
+      },
+      {
+        type: "multi",
+        q: "4. Выберите ДВА верных утверждения о единицах измерения информации и скорости:",
+        options: [
+          "1 Мбайт = 1024 Кбайт",
+          "Скорость передачи 80 Мбит/с в 8 раз больше (по числовому значению), чем 10 Мбайт/с — на самом деле это одинаковая скорость!",
+          "При переводе из более крупных единиц (Мбайт) в более мелкие (Кбайт) число нужно делить на 1024",
+          "1 байт равен 10 битам"
+        ],
+        answers: [0, 1],
+        explain: "1 Мбайт = 1024 Кбайт, а 80 Мбит/с = 80 / 8 = 10 Мбайт/с. (Из крупных в мелкие — умножаем, 1 байт = 8 бит)."
+      },
+      {
+        type: "single",
+        q: "5. Скорость передачи данных равна 128 000 бит/с. Передача файла заняла 8 секунд. Чему равен объём файла в Кбайтах?",
+        options: [
+          "16 Кбайт",
+          "125 Кбайт",
+          "128 Кбайт",
+          "1000 Кбайт"
+        ],
+        answer: 1,
+        explain: "I = (128 000 × 8) бит = 128 000 байт. Переводим в Кбайты: 128 000 / 1024 = 125 Кбайт."
+      },
+      {
+        type: "number",
+        q: "6. Файл размером 64 Кбайт передаётся по каналу со скоростью 32 768 бит/с. Сколько секунд займёт передача файла? (Введите только число)",
+        validAnswers: ["16"],
+        explain: "Переводим объём в биты: 64 × 1024 × 8 = 524 288 бит. Время: 524 288 / 32 768 = 16 секунд."
+      },
+      {
+        type: "single",
+        q: "7. Сколько мегабайт (Мбайт) составляет файл объёмом 3072 Кбайт?",
+        options: [
+          "2 Мбайт",
+          "3 Мбайт",
+          "4 Мбайт",
+          "30 Мбайт"
+        ],
+        answer: 1,
+        explain: "При переводе из Кбайт в Мбайт делим на 1024: 3072 / 1024 = 3 Мбайт."
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map(function(item, idx) {
+        var inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="radio" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="checkbox" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "number") {
+          inputsHtml = '<input type="text" id="q_num_' + idx + '" class="text-input" placeholder="Введите число (например: 16)">';
+        }
+        return '<div class="quiz-question" id="q_block_' + idx + '">' +
+          '<h4>' + item.q + '</h4>' +
+          inputsHtml +
+          '<div class="q-explain" id="q_exp_' + idx + '"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      var score = 0;
+
+      quizData.forEach(function(item, idx) {
+        var expEl = document.getElementById('q_exp_' + idx);
+        var isCorrect = false;
+
+        if (item.type === "single") {
+          var checked = document.querySelector('input[name="q_' + idx + '"]:checked');
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          var checkedNodes = Array.prototype.slice.call(document.querySelectorAll('input[name="q_' + idx + '"]:checked'));
+          var vals = checkedNodes.map(function(n) { return Number(n.value); }).sort(function(a, b) { return a - b; });
+          var expected = item.answers.slice().sort(function(a, b) { return a - b; });
+          if (vals.length === expected.length && vals.every(function(v, i) { return v === expected[i]; })) {
+            isCorrect = true;
+          }
+        } else if (item.type === "number") {
+          var raw = (document.getElementById('q_num_' + idx).value || "").trim().toLowerCase();
+          if (item.validAnswers.indexOf(raw) !== -1) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка.</strong> " + item.explain;
+        }
+      });
+
+      var total = quizData.length;
+      var pct = Math.round((score / total) * 100);
+      var gradeText = "";
+      var gradeClass = "";
+
+      if (pct >= 85) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (pct >= 70) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Нужно повторить материал)";
+        gradeClass = "grade-2";
+      }
+
+      var sName = document.getElementById('studentName').value.trim();
+      var sClass = document.getElementById('studentClass').value.trim() || "7 класс";
+      var practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = practiceCount + " из 3 тренажёров выполнено";
+      document.getElementById('resScoreText').textContent = score + " из " + total + " баллов (" + pct + "%)";
+
+      var badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      var resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    runConverter();
+    runNetSim();
+    renderSeqTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
